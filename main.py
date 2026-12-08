@@ -35,8 +35,34 @@ def login(): # login part of the program
     Input_pass.delete(0, tk.END)
     Input_username.delete(0, tk.END)
 def sign_up():
-    print("hi")
-    return
+    username = Input_username.get().strip()
+    password = Input_pass.get().strip()
+    
+    if username == "" or username == None or len(username) < 3 or len(username) > 15 or not(username.isalnum()):
+        show_error("Enter a valid username/password")
+        Input_pass.delete(0, tk.END)
+        return
+
+    if len(password) < 3:
+        show_error("Password must be at least 3 characters")
+        return
+
+    with open("acc_database.csv", "r", newline="") as acc: # opens the acc database
+        reader = csv.reader(acc)
+        for row in reader: # checks if that acc is real
+            if len(row) >= 1 and row[0].strip().lower() == username.lower():
+               show_error("Username already taken")
+               return
+
+    with open("acc_database.csv", "a", encoding="utf-8") as acc: # encoding so special symbols doesn't crach the program with the UnicodeEncodeError
+        writer = csv.writer(acc)
+        writer.writerow([username, password])
+
+    error_label.config(text="Account created! You can now log in.", fg="green")
+    form.after(2000, lambda: error_label.config(text=""))
+    Input_username.delete(0, tk.END)
+    Input_pass.delete(0, tk.END)
+    
 title = tk.Label(window, text="Welcome to your Geo Quiz !", font=("Arial, 12"), pady=10) # the text at the top of the window
 title.pack()
 
