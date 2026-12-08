@@ -34,7 +34,7 @@ def login(): # login part of the program
         show_error("Incorrect username or password")
     Input_pass.delete(0, tk.END)
     Input_username.delete(0, tk.END)
-def sign_up():
+def sign_up(): # sign up function
     username = Input_username.get().strip()
     password = Input_pass.get().strip()
     
