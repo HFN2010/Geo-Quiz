@@ -75,7 +75,7 @@ top_header.columnconfigure(1, weight=1)
 title = tk.Label(top_header, text="Welcome to your Geo Quiz !", font=("Arial, 12"), pady=10, padx=30) # the teDISPLAY=:1 python main.pyxt at the top of the window
 title.grid(row=0, column=1)
 
-quit_button = tk.Button(top_header, text="Quit/Log out", command=quit, width=7, bg=top_header.cget("bg"), activebackground=top_header.cget("bg"), bd=0, highlightthickness=0, cursor="hand2")
+quit_button = tk.Button(top_header, text="Quit/Log out", command=quit, bg=top_header.cget("bg"), activebackground=top_header.cget("bg"), bd=0, highlightthickness=0, cursor="hand2")
 quit_button.grid(row=0,column=0,)
 
 leaderboard_button = tk.Button(top_header, text="🥇" , bg=top_header.cget("bg"), activebackground=top_header.cget("bg"), bd=0, highlightthickness=0, cursor="hand2")
