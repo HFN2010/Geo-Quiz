@@ -34,6 +34,7 @@ def login(): # login part of the program
         show_error("Incorrect username or password")
     Input_pass.delete(0, tk.END)
     Input_username.delete(0, tk.END)
+
 def sign_up(): # sign up function
     username = Input_username.get().strip()
     password = Input_pass.get().strip()
@@ -65,6 +66,9 @@ def sign_up(): # sign up function
     
 title = tk.Label(window, text="Welcome to your Geo Quiz !", font=("Arial, 12"), pady=10) # the text at the top of the window
 title.pack()
+
+quit_button = tk.Button(window, text="Quit/Log out", command=quit)
+quit_button.pack()
 
 form = tk.Frame(window)
 form.pack(pady=10)
@@ -99,6 +103,9 @@ error_label.grid(row=0, column=0)
 def show_error(message): # shows the error message
     error_label.config(text=message, fg="red")
     form.after(2000, lambda: error_label.config(text=""))
+
+def show_quiz():
+    return
 
 window.mainloop() # runs the window
 
