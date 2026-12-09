@@ -30,6 +30,7 @@ def login(): # login part of the program
         error_label.config(text="Login successful!", fg="green")
         form.after(2000, lambda: error_label.config(text=""))
         print(f"Welcome, {username}!")
+        show_quiz()
     else:
         show_error("Incorrect username or password")
     Input_pass.delete(0, tk.END)
@@ -63,15 +64,30 @@ def sign_up(): # sign up function
     form.after(2000, lambda: error_label.config(text=""))
     Input_username.delete(0, tk.END)
     Input_pass.delete(0, tk.END)
-    
-title = tk.Label(window, text="Welcome to your Geo Quiz !", font=("Arial, 12"), pady=10) # the text at the top of the window
-title.pack()
 
-quit_button = tk.Button(window, text="Quit/Log out", command=quit)
-quit_button.pack()
+def quit():
+    window.destroy()
+
+top_header = tk.Frame(window)
+top_header.pack(fill="x")
+top_header.columnconfigure(1, weight=1)
+
+title = tk.Label(top_header, text="Welcome to your Geo Quiz !", font=("Arial, 12"), pady=10, padx=30) # the teDISPLAY=:1 python main.pyxt at the top of the window
+title.grid(row=0, column=1)
+
+quit_button = tk.Button(top_header, text="Quit/Log out", command=quit, width=7, bg=top_header.cget("bg"), activebackground=top_header.cget("bg"), bd=0, highlightthickness=0, cursor="hand2")
+quit_button.grid(row=0,column=0,)
+
+leaderboard_button = tk.Button(top_header, text="🥇" , bg=top_header.cget("bg"), activebackground=top_header.cget("bg"), bd=0, highlightthickness=0, cursor="hand2")
+leaderboard_button.grid(row=0, column=2, sticky="e")
+
+def leaderboard():
+    form.pack_forget()
+    button_box.pack_forget()
+    error_label.grid_forget()
 
 form = tk.Frame(window)
-form.pack(pady=10)
+form.pack()
 
 Input_username = tk.Entry(form) # input area in window for login - username
 Input_username.grid(row=0, column=1)
@@ -105,6 +121,9 @@ def show_error(message): # shows the error message
     form.after(2000, lambda: error_label.config(text=""))
 
 def show_quiz():
+    form.pack_forget()
+    button_box.pack_forget()
+    error_label.grid_forget()
     return
 
 window.mainloop() # runs the window
