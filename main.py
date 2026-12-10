@@ -18,11 +18,14 @@ top_header = tk.Frame(window) # top header frame
 top_header.pack(fill="x")
 top_header.columnconfigure(1, weight=1)
 
-leaderboard_frame = ttk.Frame(window) # frame for leaderboard
+leaderboard_frame = tk.Frame(window) # frame for leaderboard
 leaderboard_frame.pack()
 
 form = tk.Frame(window)# login/sign up frame
 form.pack()
+
+user_frame = tk.Frame(window)# User page frame
+user_frame.pack()
 
 #_______________________functions_________________________#
     
@@ -53,7 +56,7 @@ def login(): # login part of the program
         error_label.config(text="Login successful!", fg="green")
         form.after(2000, lambda: error_label.config(text=""))
         print(f"Welcome, {username}!")
-        show_quiz()
+        user_page()
         
     else:
         show_error("Incorrect username or password")
@@ -105,11 +108,6 @@ quit_button.grid(row=0,column=0,)
 leaderboard_button = tk.Button(top_header, text="🥇" , bg=top_header.cget("bg"), activebackground=top_header.cget("bg"), bd=0, highlightthickness=0, cursor="hand2")
 leaderboard_button.grid(row=0, column=2, sticky="e")
 
-def show_quiz(): # Quiz page
-    form.pack_forget()
-    button_box.pack_forget()
-    error_label.grid_forget()
-    return
 
 #____________________leaderboard page_____________________#
 
@@ -119,9 +117,7 @@ def close_leaderboard(): # to close the leaderboard
     home_page()
 
 def leaderboard(): # function for leaderboard
-    form.pack_forget()
-    button_box.pack_forget()
-    error_label.grid_forget()
+    close_home_page()
     
     for row in lb_table.get_children(): # Clears the old rows
         lb_table.delete(row)
@@ -159,7 +155,13 @@ lb_table.column("Top Score", width=100, anchor="center")
 
 #_______________________Home / login page_________________#
 
-def home_page():
+def close_home_page(): 
+    form.pack_forget()
+    button_box.pack_forget()
+    error_label.grid_forget()
+    
+
+def home_page(): 
     title.config(text="Welcome to your Geo Quiz !")
     if username == "":
         form.pack()
@@ -206,6 +208,20 @@ error_label = tk.Label(error_box, text="") # error text
 error_label.grid(row=0, column=0)
 
 #________________________User page________________________#
+
+def close_user_page():
+    return
+
+def user_page():
+    close_home_page()
+
+    title.config(text="")
+    title.config(text=welcome)
+    
+
+
+welcome = "Welcome " + str(username)
+
 
 
 
