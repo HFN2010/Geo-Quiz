@@ -2,7 +2,7 @@
   "name": "Geo Quiz Desktop",
   "image": "mcr.microsoft.com/devcontainers/python:3.12-bookworm",
   "features": {
-    "ghcr.io/devcontainers/features/desktop-lite:1": {}
+    
   },
   "forwardPorts": [6080],
   "postCreateCommand": "sudo apt-get update && sudo apt-get install -y fonts-noto-color-emoji && fc-cache -f -v"
