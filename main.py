@@ -19,13 +19,12 @@ top_header.pack(fill="x")
 top_header.columnconfigure(1, weight=1)
 
 leaderboard_frame = tk.Frame(window) # frame for leaderboard
-leaderboard_frame.pack()
 
 form = tk.Frame(window)# login/sign up frame
 form.pack()
 
 user_frame = tk.Frame(window)# User page frame
-user_frame.pack()
+
 
 #_______________________functions_________________________#
     
@@ -53,7 +52,6 @@ def login(): # login part of the program
 
     if found:
         username = temp_user
-        error_label.config(text="Login successful!", fg="green")
         form.after(2000, lambda: error_label.config(text=""))
         print(f"Welcome, {username}!")
         user_page()
@@ -62,6 +60,7 @@ def login(): # login part of the program
         show_error("Incorrect username or password")
     Input_pass.delete(0, tk.END)
     Input_username.delete(0, tk.END)
+
 
 def sign_up(): # sign up function
     username = Input_username.get().strip()
@@ -83,7 +82,7 @@ def sign_up(): # sign up function
                show_error("Username already taken")
                return
 
-    with open("acc_database.csv", "a", encoding="utf-8") as acc: # encoding so special symbols doesn't crach the program with the UnicodeEncodeError
+    with open("acc_database.csv", "a", encoding="utf-8", newline="") as acc: # encoding so special symbols doesn't crach the program with the UnicodeEncodeError
         writer = csv.writer(acc)
         writer.writerow([username, password,0])
 
@@ -98,15 +97,7 @@ def quit(): # to quit/log out
 def show_error(message): # shows the error message
     error_label.config(text=message, fg="red")
     form.after(2000, lambda: error_label.config(text=""))
-
-title = tk.Label(top_header, text="Welcome to your Geo Quiz !", font=("Arial, 12"), pady=10, padx=30) # the text at the top of the window
-title.grid(row=0, column=1)
-
-quit_button = tk.Button(top_header, text="Quit/Log out", command=quit, bg=top_header.cget("bg"), activebackground=top_header.cget("bg"), bd=0, highlightthickness=0, cursor="hand2")
-quit_button.grid(row=0,column=0,)
-
-leaderboard_button = tk.Button(top_header, text="🥇" , bg=top_header.cget("bg"), activebackground=top_header.cget("bg"), bd=0, highlightthickness=0, cursor="hand2")
-leaderboard_button.grid(row=0, column=2, sticky="e")
+    
 
 
 #____________________leaderboard page_____________________#
@@ -118,6 +109,8 @@ def close_leaderboard(): # to close the leaderboard
 
 def leaderboard(): # function for leaderboard
     close_home_page()
+    close_user_page()
+    leaderboard_frame.pack()
     
     for row in lb_table.get_children(): # Clears the old rows
         lb_table.delete(row)
@@ -158,17 +151,16 @@ lb_table.column("Top Score", width=100, anchor="center")
 def close_home_page(): 
     form.pack_forget()
     button_box.pack_forget()
-    error_label.grid_forget()
+    error_box.pack_forget()
     
 
 def home_page(): 
-    title.config(text="Welcome to your Geo Quiz !")
     if username == "":
         form.pack()
         button_box.pack()
         error_box.pack()
     else:
-        #user_page()
+        user_page()
         return
     
 title = tk.Label(top_header, text="Welcome to your Geo Quiz !", font=("Arial, 12"), pady=10, padx=30) # the teDISPLAY=:1 python main.pyxt at the top of the window
@@ -206,25 +198,24 @@ error_box.pack()
 
 error_label = tk.Label(error_box, text="") # error text
 error_label.grid(row=0, column=0)
+error_label.pack()
 
 #________________________User page________________________#
 
 def close_user_page():
+    user_frame.pack_forget()
     return
 
 def user_page():
     close_home_page()
-
+    user_frame.pack(fill="both", expand=True)
+    welcome = " Welcome " + str(username)
     title.config(text="")
     title.config(text=welcome)
     
-
-
-welcome = "Welcome " + str(username)
-
+quiz_button = tk.Button(user_frame, text="Quiz", pady=20, padx =10)
+quiz_button.place(relx=0.5, rely=0.5, anchor="center")
 
 
 
 window.mainloop() # runs the window
-
-
