@@ -7,12 +7,20 @@ window = tk.Tk()
 window.title("Geo Quiz") # names the title of the window at the top 
 window.geometry("500x500") #sets the size of the window
 
-#_________________________________________________________#
-#_______________________Global variables__________________#
+#__________________________________________________________#
+#_______________________Global variables___________________#
 
 username = ""
 
-#__________________________frames_________________________#
+question_per_quiz = 10
+
+answer =""
+
+score =0
+
+tries = 0
+
+#__________________________frames__________________________#
 
 top_header = tk.Frame(window) # top header frame
 top_header.pack(fill="x")
@@ -25,8 +33,15 @@ form.pack()
 
 user_frame = tk.Frame(window)# User page frame
 
+quiz_frame = tk.Frame(window)# Quiz page frame
 
-#_______________________functions_________________________#
+question_frame = tk.Frame(window)# Frame where the question will be
+
+answer_frame = tk.Frame(window) # Frame where user will input the answer for the quiz
+
+topics =""
+
+#_______________________functions__________________________#
     
 def login(): # login part of the program
     global username
@@ -104,8 +119,13 @@ def close_frames():
     user_frame.pack_forget()
     error_box.pack_forget()
     button_box.pack_forget()
+    quiz_frame.pack_forget()
+    question_frame.pack_forget()
+    answer_frame.pack_forget()
 
-#____________________leaderboard page_____________________#
+
+#____________________leaderboard page______________________#
+
 
 def close_leaderboard(): # to close the leaderboard
     leaderboard_frame.pack_forget()
@@ -150,7 +170,7 @@ lb_table.column("Username", width=180, anchor="center")
 lb_table.column("Top Score", width=100, anchor="center")
 
 
-#_______________________Home / login page_________________#
+#_______________________Home / login page__________________#
 
 
 def home_page(): 
@@ -162,13 +182,13 @@ def home_page():
         user_page()
         return
     
-title = tk.Label(top_header, text="Welcome to your Geo Quiz !", font=("Arial, 12"), pady=10, padx=30) # the teDISPLAY=:1 python main.pyxt at the top of the window
+title = tk.Label(top_header, text="Welcome to your Geo Quiz !", font=("Arial", 12), pady=10, padx=30) # the teDISPLAY=:1 python main.pyxt at the top of the window
 title.grid(row=0, column=1)
 
 quit_button = tk.Button(top_header, text="Quit/Log out", command=quit, bg=top_header.cget("bg"), activebackground=top_header.cget("bg"), bd=0, highlightthickness=0, cursor="hand2")
 quit_button.grid(row=0,column=0,)
 
-leaderboard_button = tk.Button(top_header,command=leaderboard, text="🥇", font=("Arial, 20") , bg=top_header.cget("bg"), activebackground=top_header.cget("bg"), bd=0, highlightthickness=0, cursor="hand2")
+leaderboard_button = tk.Button(top_header,command=leaderboard, text="🥇", font=("Arial", 20) , bg=top_header.cget("bg"), activebackground=top_header.cget("bg"), bd=0, highlightthickness=0, cursor="hand2")
 leaderboard_button.grid(row=0, column=2, sticky="e")
 
 Input_username = tk.Entry(form) # input area in window for login - username
@@ -200,18 +220,138 @@ error_label.grid(row=0, column=0)
 error_label.pack()
 
 
-#________________________User page________________________#
+#________________________Quiz page_________________________#
+
+
+def quiz_page():
+    close_frames()
+    quiz_frame.pack()
+    title.config(text="Quiz")
+    quit_button.config(text="Home", command=user_page)
+    
+def all_topics():
+    global question_per_quiz , answer, topics, score
+    topics = "all"
+    close_frames()
+    ans_button_rest()
+    question_frame.pack()
+    quit_button.config(text="Finish the quiz", command="")
+    answer_frame.pack()
+
+    if question_per_quiz == 0:
+        question_per_quiz = 10
+        print(score)
+        user_page()
+        return
+    ID = random.randint(1,50)
+    with open("main_database.csv","r") as main:
+        reader = csv.reader(main)
+        for row in reader:
+            if row[0] == "id":
+                continue
+            elif int(row[0]) == int(ID):
+                temp_question = str(row[3]) # gets the question from the main_database
+                question.config(text=temp_question)
+                answer = str(row[8])
+                answerA_button.config(text=row[4])
+                answerB_button.config(text=row[5])
+                answerC_button.config(text=row[6])
+                answerD_button.config(text=row[7])
+                question_per_quiz -= 1
+                print(answer)
+    
+def some_topics():
+    close_frames()
+    question_frame.pack()
+    answer_frame.pack()
+
+def ans_button_rest():
+    answerA_button.config(bg="white", fg="black")
+    answerB_button.config(bg="white", fg="black")
+    answerC_button.config(bg="white", fg="black")
+    answerD_button.config(bg="white", fg="black")
+
+def next_question():
+    global topics
+    for btn in [answerA_button, answerB_button,answerC_button,answerD_button]:
+        btn.config(disabledforeground="black", state="normal")
+    if topics == "all":
+        all_topics()
+    else:
+        some_topics()
+
+def check_ans(temp_ans):
+    global answer , score , topics , tries
+    for btn in [answerA_button, answerB_button,answerC_button,answerD_button]:
+        btn.config(disabledforeground="black", state="disabled")
+    if answer.lower() == temp_ans.lower():
+        score += 1
+        if tries == 2:
+            tries = 0
+        next_question()
+        
+        return
+    if tries == 1:
+        tries = 0
+        if answer.lower() == "a":
+            answerA_button.config(bg="green", fg="white", disabledforeground="white")
+        elif answer.lower() == "b":
+            answerB_button.config(bg="green", fg="white", disabledforeground="white")
+        elif answer.lower() == "c":
+            answerC_button.config(bg="green", fg="white", disabledforeground="white")
+        elif answer.lower() == "d":
+            answerD_button.config(bg="green", fg="white", disabledforeground="white")
+        window.after(2000, next_question)
+    else:
+        for btn in [answerA_button, answerB_button,answerC_button,answerD_button]:
+            btn.config(disabledforeground="black", state="normal")
+        print("incorect")
+        tries += 1
+        if temp_ans.lower() == "a":
+            answerA_button.config(bg="red", fg="white")
+        elif temp_ans.lower() == "b":
+            answerB_button.config(bg="red", fg="white")
+        elif temp_ans.lower() == "c":
+            answerC_button.config(bg="red", fg="white")
+        elif temp_ans.lower() == "d":
+            answerD_button.config(bg="red", fg="white")
+
+all_topic_button = tk.Button(quiz_frame, text="All topics", command=all_topics)
+all_topic_button.pack()
+
+some_topic_button = tk.Button(quiz_frame, text="Pick the topics", command=some_topics)
+some_topic_button.pack(pady =10)
+
+question = tk.Label(question_frame, text="", font=("Arial", 12), wraplength=350, justify="center")
+question.pack(pady=10)
+
+answerA_button = tk.Button(answer_frame, text="button1", command=lambda: check_ans("a"))
+answerA_button.grid(row=0, column=0, padx=10)
+
+answerB_button = tk.Button(answer_frame, text="button2", command=lambda: check_ans("b"))
+answerB_button.grid(row=0, column=1, padx=10)
+
+answerC_button = tk.Button(answer_frame, text="button3", command=lambda: check_ans("c"))
+answerC_button.grid(row=0, column=2, padx=10)
+
+answerD_button = tk.Button(answer_frame, text="button4", command=lambda: check_ans("d"))
+answerD_button.grid(row=0, column=3, padx=10)
+
+
+#________________________User page_________________________#
 
 
 def user_page():
     close_frames()
     user_frame.pack(fill="both", expand=True)
+    quit_button.config(text="Quit/Log out", command=quit)
     welcome = " Welcome " + str(username)
     title.config(text="")
     title.config(text=welcome)
     
-quiz_button = tk.Button(user_frame, text="Quiz", pady=20, padx =10)
+quiz_button = tk.Button(user_frame, text="Quiz", command=quiz_page, pady=20, padx =10)
 quiz_button.place(relx=0.5, rely=0.5, anchor="center")
+
 
 
 
