@@ -71,8 +71,8 @@ def sign_up(): # sign up function
         Input_pass.delete(0, tk.END)
         return
 
-    if len(password) < 3:
-        show_error("Password must be at least 3 characters")
+    if len(password) < 5:
+        show_error("Password must be at least 5 characters")
         return
 
     with open("acc_database.csv", "r", newline="") as acc: # opens the acc database
@@ -98,7 +98,12 @@ def show_error(message): # shows the error message
     error_label.config(text=message, fg="red")
     form.after(2000, lambda: error_label.config(text=""))
     
-
+def close_frames():
+    leaderboard_frame.pack_forget()
+    form.pack_forget()
+    user_frame.pack_forget()
+    error_box.pack_forget()
+    button_box.pack_forget()
 
 #____________________leaderboard page_____________________#
 
@@ -108,8 +113,7 @@ def close_leaderboard(): # to close the leaderboard
     home_page()
 
 def leaderboard(): # function for leaderboard
-    close_home_page()
-    close_user_page()
+    close_frames()
     leaderboard_frame.pack()
     
     for row in lb_table.get_children(): # Clears the old rows
@@ -148,11 +152,6 @@ lb_table.column("Top Score", width=100, anchor="center")
 
 #_______________________Home / login page_________________#
 
-def close_home_page(): 
-    form.pack_forget()
-    button_box.pack_forget()
-    error_box.pack_forget()
-    
 
 def home_page(): 
     if username == "":
@@ -200,14 +199,12 @@ error_label = tk.Label(error_box, text="") # error text
 error_label.grid(row=0, column=0)
 error_label.pack()
 
+
 #________________________User page________________________#
 
-def close_user_page():
-    user_frame.pack_forget()
-    return
 
 def user_page():
-    close_home_page()
+    close_frames()
     user_frame.pack(fill="both", expand=True)
     welcome = " Welcome " + str(username)
     title.config(text="")
