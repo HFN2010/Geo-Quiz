@@ -7,8 +7,10 @@ window = tk.Tk()
 window.title("Geo Quiz") # names the title of the window at the top 
 window.geometry("500x500") #sets the size of the window
 
+
 #__________________________________________________________#
 #_______________________Global variables___________________#
+
 
 username = ""
 
@@ -26,7 +28,11 @@ topics = []
 
 topic_list =[["Capital cities",1,10],["Flags",11,20],["Continents and countries",21,30],["Physical geography",31,40],["Currencies and languages",41,50] ]
 
+
 #__________________________frames__________________________#
+
+
+Frames = ["error_box","button_box","leaderboard_frame","form", "user_frame", "quiz_frame", "question_frame", "answer_frame", "pick_topics_frame"]
 
 top_header = tk.Frame(window) # top header frame
 top_header.pack(fill="x")
@@ -35,7 +41,6 @@ top_header.columnconfigure(1, weight=1)
 leaderboard_frame = tk.Frame(window) # frame for leaderboard
 
 form = tk.Frame(window)# login/sign up frame
-form.pack()
 
 user_frame = tk.Frame(window)# User page frame
 
@@ -49,6 +54,7 @@ pick_topics_frame = tk.Frame(window)# Frame where the user picks the topics they
 
 
 #_______________________functions__________________________#
+
     
 def login(): # login part of the program
     global username
@@ -121,15 +127,8 @@ def show_error(message): # shows the error message
     form.after(2000, lambda: error_label.config(text=""))
     
 def close_frames():
-    leaderboard_frame.pack_forget()
-    form.pack_forget()
-    user_frame.pack_forget()
-    error_box.pack_forget()
-    button_box.pack_forget()
-    quiz_frame.pack_forget()
-    question_frame.pack_forget()
-    answer_frame.pack_forget()
-    pick_topics_frame.pack_forget()
+    for frame in all_frames:
+        frame.pack_forget()
 
 
 #____________________leaderboard page______________________#
@@ -189,7 +188,9 @@ def home_page():
     else:
         user_page()
         return
-    
+
+form.pack()
+
 title = tk.Label(top_header, text="Welcome to your Geo Quiz !", font=("Arial", 12), pady=10, padx=30) # the teDISPLAY=:1 python main.pyxt at the top of the window
 title.grid(row=0, column=1)
 
