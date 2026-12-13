@@ -20,6 +20,8 @@ score =0
 
 tries = 0
 
+used_ID = []
+
 #__________________________frames__________________________#
 
 top_header = tk.Frame(window) # top header frame
@@ -40,6 +42,8 @@ question_frame = tk.Frame(window)# Frame where the question will be
 answer_frame = tk.Frame(window) # Frame where user will input the answer for the quiz
 
 topics =""
+
+used_IDs = []
 
 #_______________________functions__________________________#
     
@@ -230,7 +234,7 @@ def quiz_page():
     quit_button.config(text="Home", command=user_page)
     
 def all_topics():
-    global question_per_quiz , answer, topics, score
+    global question_per_quiz , answer, topics, score, used_IDs
     topics = "all"
     close_frames()
     ans_button_rest()
@@ -238,12 +242,18 @@ def all_topics():
     quit_button.config(text="Finish the quiz", command="")
     answer_frame.pack()
 
-    if question_per_quiz == 0:
+    if question_per_quiz == 0: # rests the quiz of 10 questions answered
         question_per_quiz = 10
+        used_IDs = []
         print(score)
+        score = 0
         user_page()
         return
-    ID = random.randint(1,50)
+
+    available_IDs = [i for i in range(1, 51) if i not in used_IDs]
+    ID = random.choice(available_IDs)
+    used_IDs.append(ID)
+    
     with open("main_database.csv","r") as main:
         reader = csv.reader(main)
         for row in reader:
@@ -266,32 +276,27 @@ def some_topics():
     answer_frame.pack()
 
 def ans_button_rest():
-    answerA_button.config(bg="white", fg="black")
-    answerB_button.config(bg="white", fg="black")
-    answerC_button.config(bg="white", fg="black")
-    answerD_button.config(bg="white", fg="black")
+    for btn in [answerA_button, answerB_button,answerC_button,answerD_button]:
+        btn.config(bg="white", fg="black", disabledforeground="black", state="normal", wraplength=180)
 
 def next_question():
-    global topics
-    for btn in [answerA_button, answerB_button,answerC_button,answerD_button]:
-        btn.config(disabledforeground="black", state="normal")
     if topics == "all":
         all_topics()
     else:
         some_topics()
 
 def check_ans(temp_ans):
-    global answer , score , topics , tries
+    global score , tries
     for btn in [answerA_button, answerB_button,answerC_button,answerD_button]:
-        btn.config(disabledforeground="black", state="disabled")
-    if answer.lower() == temp_ans.lower():
-        score += 1
-        if tries == 2:
-            tries = 0
-        next_question()
+        btn.config(state="disabled")
         
+    if answer.lower() == temp_ans.lower(): # checks the answer
+        score += 1
+        tries = 0
+        next_question()
         return
-    if tries == 1:
+    
+    if tries == 1: # Indicateds which answer is correct
         tries = 0
         if answer.lower() == "a":
             answerA_button.config(bg="green", fg="white", disabledforeground="white")
@@ -303,18 +308,18 @@ def check_ans(temp_ans):
             answerD_button.config(bg="green", fg="white", disabledforeground="white")
         window.after(2000, next_question)
     else:
-        for btn in [answerA_button, answerB_button,answerC_button,answerD_button]:
-            btn.config(disabledforeground="black", state="normal")
+        for btn in [answerA_button, answerB_button,answerC_button,answerD_button]: # Indicateds that button is incorrct 
+            btn.config(state="normal")
         print("incorect")
         tries += 1
         if temp_ans.lower() == "a":
-            answerA_button.config(bg="red", fg="white")
+            answerA_button.config(bg="red", fg="white", disabledforeground="white")
         elif temp_ans.lower() == "b":
-            answerB_button.config(bg="red", fg="white")
+            answerB_button.config(bg="red", fg="white", disabledforeground="white")
         elif temp_ans.lower() == "c":
-            answerC_button.config(bg="red", fg="white")
+            answerC_button.config(bg="red", fg="white", disabledforeground="white")
         elif temp_ans.lower() == "d":
-            answerD_button.config(bg="red", fg="white")
+            answerD_button.config(bg="red", fg="white", disabledforeground="white")
 
 all_topic_button = tk.Button(quiz_frame, text="All topics", command=all_topics)
 all_topic_button.pack()
@@ -325,16 +330,16 @@ some_topic_button.pack(pady =10)
 question = tk.Label(question_frame, text="", font=("Arial", 12), wraplength=350, justify="center")
 question.pack(pady=10)
 
-answerA_button = tk.Button(answer_frame, text="button1", command=lambda: check_ans("a"))
+answerA_button = tk.Button(answer_frame, command=lambda: check_ans("a"))
 answerA_button.grid(row=0, column=0, padx=10)
 
-answerB_button = tk.Button(answer_frame, text="button2", command=lambda: check_ans("b"))
+answerB_button = tk.Button(answer_frame, command=lambda: check_ans("b"))
 answerB_button.grid(row=0, column=1, padx=10)
 
-answerC_button = tk.Button(answer_frame, text="button3", command=lambda: check_ans("c"))
+answerC_button = tk.Button(answer_frame, command=lambda: check_ans("c"))
 answerC_button.grid(row=0, column=2, padx=10)
 
-answerD_button = tk.Button(answer_frame, text="button4", command=lambda: check_ans("d"))
+answerD_button = tk.Button(answer_frame, command=lambda: check_ans("d"))
 answerD_button.grid(row=0, column=3, padx=10)
 
 
