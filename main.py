@@ -20,9 +20,11 @@ score =0
 
 tries = 0
 
-used_ID = []
+used_IDs = []
 
-topics =""
+topics = []
+
+topic_list =[["Capital cities",1,10],["Flags",11,20],["Continents and countries",21,30],["Physical geography",31,40],["Currencies and languages",41,50] ]
 
 #__________________________frames__________________________#
 
@@ -43,7 +45,8 @@ question_frame = tk.Frame(window)# Frame where the question will be
 
 answer_frame = tk.Frame(window) # Frame where user will input the answer for the quiz
 
-used_IDs = []
+pick_topics_frame = tk.Frame(window)# Frame where the user picks the topics they want to be quized on
+
 
 #_______________________functions__________________________#
     
@@ -126,6 +129,7 @@ def close_frames():
     quiz_frame.pack_forget()
     question_frame.pack_forget()
     answer_frame.pack_forget()
+    pick_topics_frame.pack_forget()
 
 
 #____________________leaderboard page______________________#
@@ -190,7 +194,7 @@ title = tk.Label(top_header, text="Welcome to your Geo Quiz !", font=("Arial", 1
 title.grid(row=0, column=1)
 
 quit_button = tk.Button(top_header, text="Quit/Log out", command=quit, bg=top_header.cget("bg"), activebackground=top_header.cget("bg"), bd=0, highlightthickness=0, cursor="hand2")
-quit_button.grid(row=0,column=0,)
+quit_button.grid(row=0,column=0, padx=2)
 
 leaderboard_button = tk.Button(top_header,command=leaderboard, text="🥇", font=("Arial", 20) , bg=top_header.cget("bg"), activebackground=top_header.cget("bg"), bd=0, highlightthickness=0, cursor="hand2")
 leaderboard_button.grid(row=0, column=2, sticky="e")
@@ -235,7 +239,7 @@ def quiz_page():
     
 def all_topics():
     global question_per_quiz , answer, topics, score, used_IDs
-    topics = "all"
+    topics = ["all"]
     close_frames()
     ans_button_rest()
     question_frame.pack()
@@ -269,23 +273,23 @@ def all_topics():
                 answerD_button.config(text=row[7])
                 question_per_quiz -= 1
                 print(answer)
+
     
 def some_topics():
     global topics
     close_frames()
-    topics = ""
-    question_frame.pack()
-    answer_frame.pack()
-
+    topics = []
+    pick_topics(False)
+    
 def ans_button_rest():
     for btn in [answerA_button, answerB_button,answerC_button,answerD_button]:
         btn.config(bg="white", fg="black", disabledforeground="black", state="normal", wraplength=180)
 
 def next_question():
-    if topics == "all":
+    if topics[0] == "all":
         all_topics()
     else:
-        some_topics()
+        pick_topics(True)
 
 def check_ans(temp_ans):
     global score , tries
@@ -344,6 +348,98 @@ answerC_button.grid(row=0, column=2, padx=10)
 answerD_button = tk.Button(answer_frame, command=lambda: check_ans("d"))
 answerD_button.grid(row=0, column=3, padx=10)
 
+def pick_topics(bol):
+    global question_per_quiz , used_IDs, answer, score
+    if bol == False:
+        pick_topics_frame.pack()
+    else:
+        if len(topics) == 0:  # Prevent crash if no topic was picked
+            return
+
+        close_frames()
+        ans_button_rest()
+        question_frame.pack()
+        quit_button.config(text="Finish the quiz", command=user_page)
+        answer_frame.pack()
+
+        if question_per_quiz == 0:
+            question_per_quiz = 10
+            used_IDs = []
+            print(score)
+            score = 0
+            user_page()
+            return
+
+        available_IDs = [] # Build all valid IDs from the user's selected topics that haven't been used yet
+        for item in topic_list:
+            if item[0] in topics:
+                for q_id in range(item[1], item[2] + 1):
+                    if q_id not in used_IDs:
+                        available_IDs.append(q_id)
+
+        question_ID = random.choice(available_IDs)
+        used_IDs.append(question_ID)
+
+        with open("main_database.csv", "r") as main:
+            reader = csv.reader(main)
+            for row in reader:
+                if row[0] == "id":
+                    continue
+                elif int(row[0]) == int(question_ID):
+                    question.config(text=str(row[3]))
+                    answer = str(row[8])
+                    answerA_button.config(text=row[4])
+                    answerB_button.config(text=row[5])
+                    answerC_button.config(text=row[6])
+                    answerD_button.config(text=row[7])
+                    question_per_quiz -= 1
+                    print(answer)
+                    break
+                
+def add_topics(temp_topic):
+    if temp_topic in topics:
+        topics.remove(temp_topic)
+        if temp_topic == "Capital cities":
+            topic1_button.config(bg="white", fg="black")
+        elif temp_topic == "Flags":
+            topic2_button.config(bg="white", fg="black")
+        elif temp_topic == "Continents and countries":
+            topic3_button.config(bg="white", fg="black")
+        elif temp_topic == "Physical geography":
+            topic4_button.config(bg="white", fg="black")
+        elif temp_topic == "Currencies and languages":
+            topic5_button.config(bg="white", fg="black")
+    else:
+        topics.append(temp_topic)
+        if temp_topic == "Capital cities":
+            topic1_button.config(bg="green", fg="white")
+        elif temp_topic == "Flags":
+            topic2_button.config(bg="green", fg="white")
+        elif temp_topic == "Continents and countries":
+            topic3_button.config(bg="green", fg="white")
+        elif temp_topic == "Physical geography":
+            topic4_button.config(bg="green", fg="white")
+        elif temp_topic == "Currencies and languages":
+            topic5_button.config(bg="green", fg="white")
+    print(topics)
+
+topic1_button = tk.Button(pick_topics_frame, text="Capital cities",bg="white", fg="black", command=lambda: add_topics("Capital cities"))
+topic1_button.pack(pady=5)
+
+topic2_button = tk.Button(pick_topics_frame, text="Flags",bg="white", fg="black", command=lambda: add_topics("Flags"))
+topic2_button.pack(pady=5)
+
+topic3_button = tk.Button(pick_topics_frame, text="Continents and countries",bg="white", fg="black", command=lambda: add_topics("Continents and countries"))
+topic3_button.pack(pady=5)
+
+topic4_button = tk.Button(pick_topics_frame, text="Physical geography",bg="white", fg="black", command=lambda: add_topics("Physical geography"))
+topic4_button.pack(pady=5)
+
+topic5_button = tk.Button(pick_topics_frame, text="Currencies and languages",bg="white", fg="black", command=lambda: add_topics("Currencies and languages"))
+topic5_button.pack(pady=5)
+
+start_button = tk.Button(pick_topics_frame, text="Start the quiz",bg="white", fg="black", command=lambda: pick_topics(True))
+start_button.pack(pady=5)
 
 #________________________User page_________________________#
 
