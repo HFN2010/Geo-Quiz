@@ -22,6 +22,8 @@ tries = 0
 
 used_ID = []
 
+topics =""
+
 #__________________________frames__________________________#
 
 top_header = tk.Frame(window) # top header frame
@@ -40,8 +42,6 @@ quiz_frame = tk.Frame(window)# Quiz page frame
 question_frame = tk.Frame(window)# Frame where the question will be
 
 answer_frame = tk.Frame(window) # Frame where user will input the answer for the quiz
-
-topics =""
 
 used_IDs = []
 
@@ -271,7 +271,9 @@ def all_topics():
                 print(answer)
     
 def some_topics():
+    global topics
     close_frames()
+    topics = ""
     question_frame.pack()
     answer_frame.pack()
 
