@@ -396,46 +396,28 @@ def pick_topics(bol):
                     print(answer)
                     break
                 
-def add_topics(temp_topic):
+def add_topics(temp_topic, btn):
     if temp_topic in topics:
         topics.remove(temp_topic)
-        if temp_topic == "Capital cities":
-            topic1_button.config(bg="white", fg="black")
-        elif temp_topic == "Flags":
-            topic2_button.config(bg="white", fg="black")
-        elif temp_topic == "Continents and countries":
-            topic3_button.config(bg="white", fg="black")
-        elif temp_topic == "Physical geography":
-            topic4_button.config(bg="white", fg="black")
-        elif temp_topic == "Currencies and languages":
-            topic5_button.config(bg="white", fg="black")
+        btn.config(bg="white", fg="black")
     else:
         topics.append(temp_topic)
-        if temp_topic == "Capital cities":
-            topic1_button.config(bg="green", fg="white")
-        elif temp_topic == "Flags":
-            topic2_button.config(bg="green", fg="white")
-        elif temp_topic == "Continents and countries":
-            topic3_button.config(bg="green", fg="white")
-        elif temp_topic == "Physical geography":
-            topic4_button.config(bg="green", fg="white")
-        elif temp_topic == "Currencies and languages":
-            topic5_button.config(bg="green", fg="white")
+        btn.config(bg="green", fg="white")
     print(topics)
 
-topic1_button = tk.Button(pick_topics_frame, text="Capital cities",bg="white", fg="black", command=lambda: add_topics("Capital cities"))
+topic1_button = tk.Button(pick_topics_frame, text="Capital cities",bg="white", fg="black", command=lambda: add_topics("Capital cities", topic1_button))
 topic1_button.pack(pady=5)
 
-topic2_button = tk.Button(pick_topics_frame, text="Flags",bg="white", fg="black", command=lambda: add_topics("Flags"))
+topic2_button = tk.Button(pick_topics_frame, text="Flags",bg="white", fg="black", command=lambda: add_topics("Flags", topic2_button))
 topic2_button.pack(pady=5)
 
-topic3_button = tk.Button(pick_topics_frame, text="Continents and countries",bg="white", fg="black", command=lambda: add_topics("Continents and countries"))
+topic3_button = tk.Button(pick_topics_frame, text="Continents and countries",bg="white", fg="black", command=lambda: add_topics("Continents and countries", topic3_button))
 topic3_button.pack(pady=5)
 
-topic4_button = tk.Button(pick_topics_frame, text="Physical geography",bg="white", fg="black", command=lambda: add_topics("Physical geography"))
+topic4_button = tk.Button(pick_topics_frame, text="Physical geography",bg="white", fg="black", command=lambda: add_topics("Physical geography", topic4_button))
 topic4_button.pack(pady=5)
 
-topic5_button = tk.Button(pick_topics_frame, text="Currencies and languages",bg="white", fg="black", command=lambda: add_topics("Currencies and languages"))
+topic5_button = tk.Button(pick_topics_frame, text="Currencies and languages",bg="white", fg="black", command=lambda: add_topics("Currencies and languages", topic5_button))
 topic5_button.pack(pady=5)
 
 start_button = tk.Button(pick_topics_frame, text="Start the quiz",bg="white", fg="black", command=lambda: pick_topics(True))
