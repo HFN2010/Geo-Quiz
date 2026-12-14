@@ -32,8 +32,6 @@ topic_list =[["Capital cities",1,10],["Flags",11,20],["Continents and countries"
 #__________________________frames__________________________#
 
 
-Frames = ["error_box","button_box","leaderboard_frame","form", "user_frame", "quiz_frame", "question_frame", "answer_frame", "pick_topics_frame"]
-
 top_header = tk.Frame(window) # top header frame
 top_header.pack(fill="x")
 top_header.columnconfigure(1, weight=1)
@@ -41,6 +39,10 @@ top_header.columnconfigure(1, weight=1)
 leaderboard_frame = tk.Frame(window) # frame for leaderboard
 
 form = tk.Frame(window)# login/sign up frame
+
+button_box = tk.Frame(window) # login/ sign up buttons frame
+
+error_box = tk.Frame(window)# error message frame
 
 user_frame = tk.Frame(window)# User page frame
 
@@ -52,6 +54,7 @@ answer_frame = tk.Frame(window) # Frame where user will input the answer for the
 
 pick_topics_frame = tk.Frame(window)# Frame where the user picks the topics they want to be quized on
 
+Frames = [error_box, button_box, leaderboard_frame, form, user_frame, quiz_frame, question_frame, answer_frame, pick_topics_frame]
 
 #_______________________functions__________________________#
 
@@ -127,7 +130,7 @@ def show_error(message): # shows the error message
     form.after(2000, lambda: error_label.config(text=""))
     
 def close_frames():
-    for frame in all_frames:
+    for frame in Frames:
         frame.pack_forget()
 
 
@@ -147,17 +150,18 @@ def leaderboard(): # function for leaderboard
         lb_table.delete(row)
 
     scores = []
-    with open("acc_database.csv","r") as acc:
-        reader = csv.reader(acc)
+    with open("results.csv","r") as results:
+        reader = csv.reader(results)
         for row in reader:
-            if len(row) >= 2 :
+            if len(row) >= 3 :
                 player_name = row[0].strip()
                 player_score = int(row[2])
                 scores.append((player_name, player_score))
                 
-    scores.sort(key=lambda item: item[1], reverse=True) # sorts the array for leaderboard
+    scores.sort(key=lambda item: item[1], reverse=True) 
+    scores = scores[:10] # only holds the top 10s
     
-    for rank, (player_name, player_score) in enumerate(scores, start=1):
+    for rank, (player_name, player_score) in enumerate(scores[:10], start=1): # picks only top 10 players
         lb_table.insert("", tk.END, values=(rank, player_name, player_score))
 
     leaderboard_frame.pack(fill="both", expand=True)
@@ -212,7 +216,6 @@ Input_pass.grid(row=1, column=1)
 label_pass = tk.Label(form, text="Password")
 label_pass.grid(row=1,column=0, padx=5)
 
-button_box = tk.Frame(window)
 button_box.pack()
 
 login_button = tk.Button(button_box, text="Login", command=login) # Login button
@@ -221,7 +224,6 @@ login_button.grid(row=0, column=1, padx=5)
 sign_up_button = tk.Button(button_box, text="Sign up", command=sign_up) # sign up button
 sign_up_button.grid(row=0, column=0, padx=5)
 
-error_box = tk.Frame(window)
 error_box.pack()
 
 error_label = tk.Label(error_box, text="") # error text
