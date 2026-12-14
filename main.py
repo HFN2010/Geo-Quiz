@@ -378,7 +378,7 @@ def pick_topics(bol):
             question_per_quiz = 10
             used_IDs = []
             print(score)
-            percentage = score/10*100
+            percentage = int((score/10)*100)
             print(str(round(percentage, 2)) , "%")
             score = 0
             user_page()
