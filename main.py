@@ -158,7 +158,16 @@ def leaderboard(): # function for leaderboard
                 player_score = int(row[2])
                 scores.append((player_name, player_score))
                 
-    scores.sort(key=lambda item: item[1], reverse=True) 
+    n = len(scores)
+    for i in range(n): # bubble sort 
+        swapped = False
+        for j in range(0, n - i - 1):
+            if scores[j][1] < scores[j + 1][1]:  # '<' sorts from highest to lowest
+                scores[j], scores[j + 1] = scores[j + 1], scores[j]
+                swapped = True
+        if not swapped:
+            break
+     
     scores = scores[:10] # only holds the top 10s
     
     for rank, (player_name, player_score) in enumerate(scores[:10], start=1): # picks only top 10 players
