@@ -1,9 +1,17 @@
 {
   "name": "Geo Quiz Desktop",
   "image": "mcr.microsoft.com/devcontainers/python:3.12-bookworm",
-  "features": {
-    
-  },
+  "features": {},
   "forwardPorts": [6080],
-  "postCreateCommand": "sudo apt-get update && sudo apt-get install -y fonts-noto-color-emoji && fc-cache -f -v"
+  "portsAttributes": {
+    "6080": {
+      "label": "noVNC Display",
+      "onAutoForward": "openBrowser"
+    }
+  },
+  "remoteEnv": {
+    "DISPLAY": ":1"
+  },
+  "postCreateCommand": "sudo apt-get update && sudo apt-get install -y python3-tk xvfb x11vnc novnc websockify fonts-noto-color-emoji && fc-cache -f -v",
+  "postStartCommand": "pkill -f Xvfb || true; pkill -f x11vnc || true; pkill -f websockify || true; Xvfb :1 -screen 0 1280x800x24 & sleep 1 && x11vnc -display :1 -rfbport 5901 -localhost -forever -nopw -bg && websockify -D --web=/usr/share/novnc 6080 localhost:5901"
 }
