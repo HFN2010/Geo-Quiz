@@ -2,6 +2,7 @@ import csv
 import random
 import tkinter as tk
 from tkinter import ttk
+import datetime
 
 window = tk.Tk()
 window.title("Geo Quiz") # names the title of the window at the top 
@@ -11,6 +12,10 @@ window.geometry("500x500") #sets the size of the window
 #__________________________________________________________#
 #_______________________Global variables___________________#
 
+
+date=datetime.datetime.now()
+
+now_date = date.strftime("%x")
 
 username = ""
 
@@ -262,6 +267,10 @@ def all_topics():
         question_per_quiz = 10
         used_IDs = []
         print(score)
+        print(str(score*10) , "%")
+        with open("results.csv", "a", encoding="utf-8", newline="") as results:
+            reader = csv.reader(results)
+            reader.writerow([username, "", score, now_date])
         score = 0
         user_page()
         return
@@ -270,7 +279,7 @@ def all_topics():
     ID = random.choice(available_IDs)
     used_IDs.append(ID)
     
-    with open("main_database.csv","r") as main:
+    with open("main_database.csv", "r") as main:
         reader = csv.reader(main)
         for row in reader:
             if row[0] == "id":
@@ -378,8 +387,10 @@ def pick_topics(bol):
             question_per_quiz = 10
             used_IDs = []
             print(score)
-            percentage = int((score/10)*100)
-            print(str(round(percentage, 2)) , "%")
+            print(str(score*10) , "%")
+            with open("results.csv", "a", encoding="utf-8", newline="") as results:
+                reader = csv.reader(results)
+                reader.writerow([username, "", score, now_date])
             score = 0
             user_page()
             return
