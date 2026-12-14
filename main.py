@@ -6,7 +6,7 @@ import datetime
 
 window = tk.Tk()
 window.title("Geo Quiz") # names the title of the window at the top 
-window.geometry("500x500") #sets the size of the window
+window.geometry("500x550") #sets the size of the window
 
 
 #__________________________________________________________#
@@ -59,7 +59,9 @@ answer_frame = tk.Frame(window) # Frame where user will input the answer for the
 
 pick_topics_frame = tk.Frame(window)# Frame where the user picks the topics they want to be quized on
 
-Frames = [error_box, button_box, leaderboard_frame, form, user_frame, quiz_frame, question_frame, answer_frame, pick_topics_frame]
+search_frame = tk.Frame(window)# Frame for where the user can search for a player
+
+Frames = [search_frame, error_box, button_box, leaderboard_frame, form, user_frame, quiz_frame, question_frame, answer_frame, pick_topics_frame]
 
 #_______________________functions__________________________#
 
@@ -269,8 +271,8 @@ def all_topics():
         print(score)
         print(str(score*10) , "%")
         with open("results.csv", "a", encoding="utf-8", newline="") as results:
-            reader = csv.reader(results)
-            reader.writerow([username, "", score, now_date])
+            writer = csv.writer(results)
+            writer.writerow([username, "Random/All topics", score, now_date])
         score = 0
         user_page()
         return
@@ -382,15 +384,21 @@ def pick_topics(bol):
         question_frame.pack()
         quit_button.config(text="Finish the quiz", command=user_page)
         answer_frame.pack()
+        temp_topics=""
 
         if question_per_quiz == 0:
             question_per_quiz = 10
             used_IDs = []
             print(score)
             print(str(score*10) , "%")
+            for i in range(0,len(topics)):
+                if len(topics) == 1:
+                    temp_topics = str(topics[i])
+                else:
+                    temp_topics = " - ".join(topics)
             with open("results.csv", "a", encoding="utf-8", newline="") as results:
-                reader = csv.reader(results)
-                reader.writerow([username, "", score, now_date])
+                writer = csv.writer(results)
+                writer.writerow([username, temp_topics, score, now_date])
             score = 0
             user_page()
             return
@@ -448,6 +456,70 @@ topic5_button.pack(pady=5)
 start_button = tk.Button(pick_topics_frame, text="Start the quiz",bg="white", fg="black", command=lambda: pick_topics(True))
 start_button.pack(pady=5)
 
+
+#_______________________Search page________________________#
+
+
+def search_player():
+    target = search_username.get().strip().lower()
+
+    for row in search_table.get_children():# Clear previous results
+        search_table.delete(row)
+
+    if target == "":
+        avg_label.config(text="")
+        return
+
+    total_score = 0
+    count = 0
+    
+    with open("results.csv", "r", encoding="utf-8") as results:
+        reader = csv.reader(results)
+        for row in reader:
+            if len(row) >= 4 and row[0].strip().lower() == target:
+                topic_played = row[1].strip() if row[1].strip() != "" else "All topics"
+                player_score = f"{row[2].strip()}%"
+                score_val = int(row[2].strip())
+                date_played = row[3].strip()
+                search_table.insert("", tk.END, values=(topic_played, player_score, date_played))
+                total_score += score_val
+                count += 1
+    if count > 0:
+        avg_score = round(total_score / count, 1)
+        avg_label.config(text=f"Average Score: {avg_score}%")
+    else:
+        avg_label.config(text="No results found for this player.")
+        
+def search_page():
+    close_frames()
+    search_frame.pack()
+    title.config(text="Search")
+    quit_button.config(text="Home", command=user_page)
+    search_table.grid(row=1, column=0, columnspan=3, pady=10)
+
+search_label = tk.Label(search_frame, text="Username:")
+search_label.grid(row=0, column=0, padx=5)
+
+search_username = tk.Entry(search_frame)
+search_username.grid(row=0, column=1, padx=5)
+
+go_search_button = tk.Button(search_frame, text="Search", command=search_player)
+go_search_button.grid(row=0, column=2, padx=5)
+
+avg_label = tk.Label(search_frame, text="", font=("Arial", 11, "bold"))
+avg_label.grid(row=2, column=0, columnspan=3, pady=5)
+
+search_tb_columns = ("Topics", "Score", "Date")
+search_table = ttk.Treeview(search_frame, columns=search_tb_columns, show="headings", height=21)
+search_table.heading("Topics", text="Topics")
+search_table.heading("Score", text="Score")
+search_table.heading("Date", text="Date")
+
+search_table.column("Topics", width=220, anchor="center")
+search_table.column("Score", width=70, anchor="center")
+search_table.column("Date", width=100, anchor="center")
+
+
 #________________________User page_________________________#
 
 
@@ -459,10 +531,11 @@ def user_page():
     title.config(text="")
     title.config(text=welcome)
     
-quiz_button = tk.Button(user_frame, text="Quiz", command=quiz_page, pady=20, padx =10)
-quiz_button.place(relx=0.5, rely=0.5, anchor="center")
+quiz_button = tk.Button(user_frame, text="Quiz", command=quiz_page, pady=10, padx =10)
+quiz_button.place(relx=0.5, rely=0.45, anchor="center")
 
-
+search_button = tk. Button(user_frame, text="search for a player", command=search_page)
+search_button.place(relx=0.5, rely=0.6, anchor="center")
 
 
 window.mainloop() # runs the window
