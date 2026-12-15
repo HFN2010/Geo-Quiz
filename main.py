@@ -67,7 +67,37 @@ Frames = [results_frame, search_frame, error_box, button_box, leaderboard_frame,
 
 #_______________________functions__________________________#
 
-    
+
+def check_files():
+    # 1. Check if main database.csv exists and is not empty
+    try:
+        with open("main database.csv", "r", encoding="utf-8") as q_file:
+            reader = list(csv.reader(q_file))
+            if len(reader) <= 1:
+                print("Error: main database.csv is empty!")
+    except FileNotFoundError:
+        print("Error: main database.csv not found!")
+
+    # 2. Check if results.csv exists; create it with headers if missing
+    try:
+        with open("results.csv", "r", encoding="utf-8") as r_file:
+            pass
+    except FileNotFoundError:
+        print("results.csv not found. Creating a new one...")
+        with open("results.csv", "w", newline="", encoding="utf-8") as r_file:
+            writer = csv.writer(r_file)
+            writer.writerow(["username", "topic", "score", "date"])
+
+    # 3. Check if acc_database.csv exists; create it if missing
+    try:
+        with open("acc_database.csv", "r", encoding="utf-8") as acc_file:
+            pass
+    except FileNotFoundError:
+        print("acc_database.csv not found. Creating a new one...")
+        with open("acc_database.csv", "w", newline="", encoding="utf-8") as acc_file:
+            writer = csv.writer(acc_file)
+            writer.writerow(["username", "password"])
+
 def login(): # login part of the program
     global username
     temp_user = Input_username.get().strip()
