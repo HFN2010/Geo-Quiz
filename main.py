@@ -61,7 +61,9 @@ pick_topics_frame = tk.Frame(window)# Frame where the user picks the topics they
 
 search_frame = tk.Frame(window)# Frame for where the user can search for a player
 
-Frames = [search_frame, error_box, button_box, leaderboard_frame, form, user_frame, quiz_frame, question_frame, answer_frame, pick_topics_frame]
+results_frame = tk.Frame(window)# Frame where the results of the quiz is presented 
+
+Frames = [results_frame, search_frame, error_box, button_box, leaderboard_frame, form, user_frame, quiz_frame, question_frame, answer_frame, pick_topics_frame]
 
 #_______________________functions__________________________#
 
@@ -268,13 +270,11 @@ def all_topics():
     if question_per_quiz == 0: # rests the quiz of 10 questions answered
         question_per_quiz = 10
         used_IDs = []
-        print(score)
-        print(str(score*10) , "%")
+        result_page(score)
         with open("results.csv", "a", encoding="utf-8", newline="") as results:
             writer = csv.writer(results)
             writer.writerow([username, "Random/All topics", score, now_date])
         score = 0
-        user_page()
         return
 
     available_IDs = [i for i in range(1, 51) if i not in used_IDs]
@@ -391,8 +391,7 @@ def pick_topics(bol):
         if question_per_quiz == 0:
             question_per_quiz = 10
             used_IDs = []
-            print(score)
-            print(str(score*10) , "%")
+            result_page(score)
             for i in range(0,len(topics)):
                 if len(topics) == 1:
                     temp_topics = str(topics[i])
@@ -402,7 +401,6 @@ def pick_topics(bol):
                 writer = csv.writer(results)
                 writer.writerow([username, temp_topics, score, now_date])
             score = 0
-            user_page()
             return
 
         available_IDs = [] # Build all valid IDs from the user's selected topics that haven't been used yet
@@ -458,6 +456,17 @@ topic5_button.pack(pady=5)
 start_button = tk.Button(pick_topics_frame, text="Start the quiz",bg="white", fg="black", command=lambda: pick_topics(True))
 start_button.pack(pady=5)
 
+def result_page(final_score):
+    close_frames()
+    results_frame.pack()
+    title.config(text="Quiz Finished!")
+    quit_button.config(text="Home", command=user_page)
+    percentage = final_score * 10
+    score_text = f"Final score: {final_score} / 10 ({percentage}%)"
+    score_label.config(text=score_text)
+
+score_label = tk.Label(results_frame, text="" )
+score_label.pack()
 
 #_______________________Search page________________________#
 
