@@ -15,7 +15,7 @@ window.geometry("500x550") #sets the size of the window
 
 date=datetime.datetime.now()
 
-now_date = date.strftime("%x")
+now_date = date.strftime("%Y-%m-%d")
 
 username = ""
 
@@ -341,7 +341,7 @@ def check_ans(temp_ans):
             answerC_button.config(bg="red", fg="white", disabledforeground="white")
         elif temp_ans.lower() == "d":
             answerD_button.config(bg="red", fg="white", disabledforeground="white")
-            
+
         if answer.lower() == "a":
             answerA_button.config(bg="green", fg="white", disabledforeground="white")
         elif answer.lower() == "b":
