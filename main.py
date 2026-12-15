@@ -489,8 +489,8 @@ def search_player():
         for row in reader:
             if len(row) >= 4 and row[0].strip().lower() == target:
                 topic_played = row[1].strip() if row[1].strip() != "" else "All topics"
+                score_val = int(row[2].strip()) * 10
                 player_score = f"{row[2].strip()}%"
-                score_val = int(row[2].strip())
                 date_played = row[3].strip()
                 search_table.insert("", tk.END, values=(topic_played, player_score, date_played))
                 total_score += score_val
