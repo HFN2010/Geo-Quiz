@@ -322,11 +322,26 @@ def check_ans(temp_ans):
     if answer.lower() == temp_ans.lower(): # checks the answer
         score += 1
         tries = 0
-        next_question()
+        if answer.lower() == "a":  # visually shows that it's correct
+            answerA_button.config(bg="green", fg="white", disabledforeground="white")
+        elif answer.lower() == "b":
+            answerB_button.config(bg="green", fg="white", disabledforeground="white")
+        elif answer.lower() == "c":
+            answerC_button.config(bg="green", fg="white", disabledforeground="white")
+        elif answer.lower() == "d":
+            answerD_button.config(bg="green", fg="white", disabledforeground="white")
+        window.after(2000, next_question)
         return
-    
-    if tries == 1: # Indicateds which answer is correct
-        tries = 0
+    else:
+        if temp_ans.lower() == "a":
+            answerA_button.config(bg="red", fg="white", disabledforeground="white")
+        elif temp_ans.lower() == "b":
+            answerB_button.config(bg="red", fg="white", disabledforeground="white")
+        elif temp_ans.lower() == "c":
+            answerC_button.config(bg="red", fg="white", disabledforeground="white")
+        elif temp_ans.lower() == "d":
+            answerD_button.config(bg="red", fg="white", disabledforeground="white")
+            
         if answer.lower() == "a":
             answerA_button.config(bg="green", fg="white", disabledforeground="white")
         elif answer.lower() == "b":
@@ -336,19 +351,6 @@ def check_ans(temp_ans):
         elif answer.lower() == "d":
             answerD_button.config(bg="green", fg="white", disabledforeground="white")
         window.after(2000, next_question)
-    else:
-        for btn in [answerA_button, answerB_button,answerC_button,answerD_button]: # Indicateds that button is incorrct 
-            btn.config(state="normal")
-        print("incorect")
-        tries += 1
-        if temp_ans.lower() == "a":
-            answerA_button.config(bg="red", fg="white", disabledforeground="white")
-        elif temp_ans.lower() == "b":
-            answerB_button.config(bg="red", fg="white", disabledforeground="white")
-        elif temp_ans.lower() == "c":
-            answerC_button.config(bg="red", fg="white", disabledforeground="white")
-        elif temp_ans.lower() == "d":
-            answerD_button.config(bg="red", fg="white", disabledforeground="white")
 
 all_topic_button = tk.Button(quiz_frame, text="All topics", command=all_topics)
 all_topic_button.pack()
